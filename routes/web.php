@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PrescriptionController;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
@@ -27,6 +28,12 @@ Route::middleware(['auth', 'role:clinic_admin,receptionist'])->group(function ()
     Route::resource('appointments',AppointmentController::class)->only(['store','create']);
 
 });
+// 2. Prescription  Creation only Doctor
+Route::middleware(['auth', 'role:doctor'])->group(function () {
+    Route::get('appointments/{appointment}/prescriptions/create',[PrescriptionController::class,'create'])->name('prescriptions.create');
+    Route::post('appointments/{appointment}/prescriptions',[PrescriptionController::class,'store'])->name('prescriptions.store');
+
+});
 
 // 2. Shared Resources (Admin, Doctor, Receptionist)
 Route::middleware(['auth', 'role:clinic_admin,doctor,receptionist'])->group(function () {
@@ -35,6 +42,11 @@ Route::middleware(['auth', 'role:clinic_admin,doctor,receptionist'])->group(func
         ->name('appointments.update-status');
 
     Route::resource('patients', PatientController::class)->except('destroy');
+    Route::get('prescriptions',[PrescriptionController::class,'index'])->name('prescriptions.index');
+    Route::get('prescriptions/{prescription}',[PrescriptionController::class,'show'])->name('prescriptions.show');
+    Route::get('prescripitons/{prescription}/pdf',[PrescriptionController::class,'downloadPdf'])->name('prescriptions.pdf');
+
+
 });
 
 // 3. Clinic Admin ONLY

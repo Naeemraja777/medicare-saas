@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 class Patient extends Model
 {
     use BelongsToTenant;
-    protected $guarded=[];
+
     protected $fillable=[
         'tenant_id',
         'patient_number',

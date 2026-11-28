@@ -133,7 +133,6 @@ class AppointmentController extends Controller
     public function authorizeDoctorAccess(Appointment $appointment){
         if(Auth::user()->role===User::ROLE_DOCTOR && Auth::user()->doctorProfile?->id!==$appointment->doctor_id){
             abort(403,'Unauthorized access to another doctor appointment');
-
         }
 
     }
