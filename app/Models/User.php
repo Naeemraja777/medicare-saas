@@ -41,8 +41,8 @@ class User extends Authenticatable
         return $this->role===self::ROLE_RECEPTIONIST;
 
     }
-    public function hasRole(array $roles):bool{
-        return in_array($this->role,$roles);
+    public function hasRole(string|array $roles):bool{
+        return in_array($this->role,(array)$roles,true);
     }
     public function doctorProfile(){
         return $this->hasOne(Doctor::class);

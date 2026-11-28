@@ -6,6 +6,7 @@ use App\Traits\BelongsToTenant;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Appointment extends Model
 {
@@ -46,6 +47,9 @@ class Appointment extends Model
             default=>'bg-slate-100 text-slate-100'
 
     };
+}
+public function prescription():HasOne{
+        return $this->hasOne(Prescription::class);
 }
 
 }
