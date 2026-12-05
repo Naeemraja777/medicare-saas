@@ -51,5 +51,8 @@ class Appointment extends Model
 public function prescription():HasOne{
         return $this->hasOne(Prescription::class);
 }
+    public function invoice():HasOne{
+        return $this->hasOne(Invoice::class);
+    }
 
 }
