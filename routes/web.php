@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\InvoiceController;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
@@ -91,5 +92,12 @@ Route::middleware(['auth', 'role:receptionist'])->prefix('reception')->group(fun
 
         return view('dashboards.reception', compact('doctors', 'appointments'));
     })->name('reception.scheduler');
+});
+Route::middleware(['auth','role:clinic_admin,receptionist'])->group(function(){
+    Route::resource('invoices', InvoiceController::class)->only(['index','create','store','show']);
+    Route::patch('invoices/{invoice}/pay',[InvoiceController::class,'recordPayment'])->name('invoices.pay');
+    Route::get('invoices/{invoice}/pdf',[InvoiceController::class,'downloadPdf'])->name('invoices.pdf');
+
+
 });
 

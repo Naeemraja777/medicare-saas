@@ -1,6 +1,19 @@
 @extends('layouts.app')
 
 @section('content')
+    @if(auth()->user()->hasRole(['clinic_admin', 'receptionist']))
+        @if($appointment->invoice)
+            <a href="{{ route('invoices.show', $appointment->invoice) }}"
+               class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg transition">
+                View Invoice ({{ $appointment->invoice->invoice_number }})
+            </a>
+        @else
+            <a href="{{ route('invoices.create', ['appointment_id' => $appointment->id]) }}"
+               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition">
+                + Generate Invoice
+            </a>
+        @endif
+    @endif
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex items-center justify-between mb-6">
             <div>

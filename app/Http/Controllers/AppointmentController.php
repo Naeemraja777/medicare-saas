@@ -5,6 +5,7 @@ use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\User;
 use App\Models\Appointment;
+use App\Models\Invoice;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -87,7 +88,7 @@ class AppointmentController extends Controller
     public function show(Appointment $appointment)
     {
         $this->authorizeDoctorAccess($appointment);
-        $appointment->load(['patient','doctor.user']);
+        $appointment->load(['patient','doctor.user','prescription','invoice']);
         return view('appointments.show',compact('appointment'));
     }
 

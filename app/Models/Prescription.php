@@ -42,4 +42,6 @@ class Prescription extends Model
     public function items():HasMany{
         return $this->hasMany(PrescriptionItem::class);
     }
+
+
 }
