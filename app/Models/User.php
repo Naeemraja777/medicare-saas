@@ -20,6 +20,7 @@ class User extends Authenticatable
     const ROLE_ADMIN='clinic_admin';
     const ROLE_DOCTOR='doctor';
     const ROLE_RECEPTIONIST='receptionist';
+    const ROLE_SUPER_ADMIN='super_admin';
     protected $fillable=[
         'name', 'email', 'password','tenant_id','role'
 
@@ -40,6 +41,9 @@ class User extends Authenticatable
     public function isReceptionist():bool{
         return $this->role===self::ROLE_RECEPTIONIST;
 
+    }
+    public function isSuperAdmin():bool{
+        return $this->role===self::ROLE_SUPER_ADMIN;
     }
     public function hasRole(string|array $roles):bool{
         return in_array($this->role,(array)$roles,true);

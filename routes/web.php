@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\SuperAdmin\TenantController;
+
 use App\Http\Controllers\InvoiceController;
 use App\Models\Appointment;
 use App\Models\Doctor;
@@ -17,13 +19,21 @@ Route::get('/', function () {
     }
 
     return match (auth()->user()->role) {
+        User::ROLE_SUPER_ADMIN => redirect()->route('super-admintenants.index'),
         User::ROLE_ADMIN        => redirect()->route('admin.dashboard'),
         User::ROLE_DOCTOR       => redirect()->route('doctor.appointments'),
         User::ROLE_RECEPTIONIST => redirect()->route('reception.scheduler'),
-        default                 => redirect()->route('home'),
+
     };
 });
 
+//Platform super admin only
+Route::middleware(['auth', 'role:super_admin'])->prefix('super-admin')->name('super-admin.')->group(function () {
+    Route::get('/tenants',[TenantController::class,'index'])->name('tenants.index');
+    Route::get('/tenants/{tenant}',[TenantController::class,'show'])->name('tenants.show');
+    Route::patch('/tenants/{tenant}/toggle-status',[TenantController::class,'toggleStatus'])->name('tenants.toggle-status');
+
+});
 // 1. Appointment Booking: ONLY Clinic Admin & Receptionist
 Route::middleware(['auth', 'role:clinic_admin,receptionist'])->group(function () {
     Route::resource('appointments',AppointmentController::class)->only(['store','create']);
