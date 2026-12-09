@@ -110,4 +110,3 @@ Route::middleware(['auth','role:clinic_admin,receptionist'])->group(function(){
 
 
 });
-
