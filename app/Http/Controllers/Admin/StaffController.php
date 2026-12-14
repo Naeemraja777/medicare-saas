@@ -14,6 +14,11 @@ use Illuminate\Validation\Rule;
 class StaffController extends Controller
 {
     public function store(Request $request):RedirectResponse{
+        $tenant=auth()->user()->tenant;
+        if($request->role===User::ROLE_DOCTOR && !$tenant && $tenant->canAddDoctor()){
+            $limit=$tenant->planLimits()['doctors'];
+            return back()->withInput()->withErrors(['plan'=>"Doctor limit({$limit}) reached for you {$tenant->planLimits()['label']} plan please upgrade to add more patients"]);
+        }
         $validated=$request->validate([
             'name'=>['required','string','max:255'],
             'email'=>['required','string','email','max:255','unique:users,email'],
@@ -24,17 +29,18 @@ class StaffController extends Controller
             'phone'=>['required_if:role,doctor','nullable','string','max:30'],
         ]);
         DB::transaction(function() use ($validated){
+            $tenantId=auth()->user()->tenant_id;
             $user=User::create([
                 'name'=>$validated['name'],
                 'email'=>$validated['email'],
                 'password'=>Hash::make($validated['password']),
-                'tenant_id'=>auth()->user()->id,
+                'tenant_id'=>$tenantId,
                 'role'=>$validated['role'],
 
             ]);
             if($validated['role']===User::ROLE_DOCTOR) {
                 DOCTOR::create([
-                    'tenant_id' => auth()->user()->id,
+                    'tenant_id' => $tenantId,
                     'user_id' => $user->id,
                     'specialization' => $validated['specialization'],
                     'license_number' => $validated['license_number'],

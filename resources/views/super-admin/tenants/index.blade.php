@@ -82,13 +82,16 @@
                         <th class="px-6 py-3 text-center">Staff</th>
                         <th class="px-6 py-3 text-center">Doctors</th>
                         <th class="px-6 py-3 text-center">Patients</th>
+
                         <th class="px-6 py-3 text-center">Appointments</th>
+                        <th class="px-6 py-3 text-left">Plan</th>
                         <th class="px-6 py-3 text-left">Status</th>
                         <th class="px-6 py-3 text-right">Actions</th>
                     </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200">
                     @forelse($tenants as $tenant)
+
                         <tr class="hover:bg-slate-50">
                             <td class="px-6 py-4">
                                 <div class="font-bold text-slate-900">{{ $tenant->name }}</div>
@@ -98,6 +101,18 @@
                             <td class="px-6 py-4 text-center font-medium text-slate-700">{{ $tenant->doctors_count }}</td>
                             <td class="px-6 py-4 text-center font-medium text-slate-700">{{ $tenant->patients_count }}</td>
                             <td class="px-6 py-4 text-center font-medium text-slate-700">{{ $tenant->appointments_count }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <form method="POST" action="{{ route('super-admin.tenants.update-plan', $tenant) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="plan" onchange="this.form.submit()"
+                                            class="rounded-lg border-slate-300 text-xs font-semibold text-slate-800 py-1.5 pl-2.5 pr-7 focus:border-indigo-600 focus:ring-indigo-600">
+                                        <option value="starter" @selected($tenant->plan === 'starter')>Starter (2 Dr / 100 Pt)</option>
+                                        <option value="growth" @selected($tenant->plan === 'growth')>Growth (10 Dr / 1,000 Pt)</option>
+                                        <option value="enterprise" @selected($tenant->plan === 'enterprise')>Enterprise (Unlimited)</option>
+                                    </select>
+                                </form>
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($tenant->is_active)
                                     <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
@@ -130,7 +145,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-slate-500">
+                            <td colspan="8" class="px-6 py-10 text-center text-slate-500">
                                 No clinics found matching your filter.
                             </td>
                         </tr>
