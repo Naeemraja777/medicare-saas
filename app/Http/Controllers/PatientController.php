@@ -34,6 +34,11 @@ class PatientController extends Controller
      */
     public function create()
     {
+            $tenant=auth()->user()->tenant;
+            if($tenant&&!$tenant->canAddPatient()){
+                $limit=$tenant->planLimits()['patients'];
+                return redirect()->route('patients.index')->withErrors(['plan'=>"Patient limit({$limit}) reached for you {$tenant->planLimits()['label']} plan please upgrade to add more patients"]);
+            }
         return view('patients.create');
     }
 
@@ -42,6 +47,11 @@ class PatientController extends Controller
      */
     public function store(Request $request)
     {
+        $tenant=auth()->user()->tenant;
+        if($tenant&&!$tenant->canAddPatient()){
+            $limit=$tenant->planLimits()['patients'];
+            return redirect()->route('patients.index')->withErrors(['plan'=>"Patient limit({$limit}) reached for you {$tenant->planLimits()['label']} plan please upgrade to add more patients"]);
+        }
         //print_r($request);
         $validated=$request->validate([
             'name'=>'required|string|max:255',

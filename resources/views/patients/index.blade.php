@@ -3,6 +3,7 @@
 @section('header', 'Patient Directory')
 @section('subheader', 'Manage clinic patient records and medical histories')
 @section('content')
+    @error('plan') <div class="mb-4 p-3 rounded-lg bg-rose-50 text-rose-700 text-sm">{{ $message }}</div> @enderror
     @if(session('success'))
         <div class="mb-6 rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-800">
             {{ session('success') }}

@@ -66,6 +66,15 @@ class TenantController extends Controller
         ]);
         $state=$tenant->is_active?'activated':'suspended';
         return back()->with('success',"Clinic '{$tenant->name}' has been{$state}");
+    }
+    public function updatePlan(Request $request,Tenant $tenant){
+        $validated=$request->validate([
+           'plan'=>['required','in:starter,growth,enterprise'],
+        ]);
+        $tenant->update([
+            'plan'=>$validated['plan'],
+        ]);
+        return back()->with('success',"Plan '{$tenant->name}' updated to ".ucfirst($validated['plan']));
 
     }
 }
