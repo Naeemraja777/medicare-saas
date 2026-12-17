@@ -4,11 +4,12 @@ namespace App\Models;
 
 use App\Traits\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
 class Patient extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant,Notifiable;
 
     protected $fillable=[
         'tenant_id',
