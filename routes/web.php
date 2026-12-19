@@ -11,6 +11,7 @@ use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\User;
+use App\Http\Controllers\ActivityLogController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -75,7 +76,9 @@ Route::middleware(['auth', 'role:clinic_admin'])->prefix('admin')->group(functio
     })->name('admin.dashboard');
 
     Route::delete('/patients/{patient}', [PatientController::class, 'destroy'])->name('patients.destroy');
+
     Route::post('/staff', [StaffController::class, 'store'])->name('add.staff.store');
+    Route::get('/audit-logs', [ActivityLogController::class, 'index'])->name('audit-logs.index');
 });
 
 // 4. Doctor ONLY (Strictly filtered to logged-in doctor's profile)

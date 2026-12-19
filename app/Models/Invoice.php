@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\BelongsToTenant;
+use App\Traits\LogsTenantActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,7 +11,7 @@ use Illuminate\Support\Str;
 
 class Invoice extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant,LogsTenantActivity;
     public const STATUS_UNPAID='unpaid';
     public const STATUS_PARTIAL='partial';
     public const STATUS_PAID ='paid';

@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App\Traits\BelongsToTenant;
+use App\Traits\LogsTenantActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
 class Patient extends Model
 {
-    use BelongsToTenant,Notifiable;
+    use BelongsToTenant,Notifiable,LogsTenantActivity;
 
     protected $fillable=[
         'tenant_id',
