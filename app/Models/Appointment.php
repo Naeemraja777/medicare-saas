@@ -4,13 +4,14 @@ namespace App\Models;
 
 use App\Traits\BelongsToTenant;
 
+use App\Traits\LogsTenantActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Appointment extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant,LogsTenantActivity;
 
     public const string STATUS_SCHEDULED = 'scheduled';
     public const string STATUS_COMPLETED = 'completed';
